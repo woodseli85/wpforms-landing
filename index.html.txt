@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - WPForms Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+
+        /* WPForms specific styling mimicry */
+        .wpforms-container {
+            border-top: 3px solid #e27730; /* WPForms Orange brand color */
+        }
+        
+        .form-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .sub-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        .input-field {
+            transition: all 0.2s;
+            border: 1px solid #ccc;
+        }
+
+        .input-field:focus {
+            border-color: #e27730;
+            box-shadow: 0 0 0 1px #e27730;
+            outline: none;
+        }
+
+        .required-asterisk {
+            color: #ff0000;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid #fff;
+            width: 20px;
+            height: 20px;
+            -webkit-animation: spin 1s linear infinite; /* Safari */
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm py-6">
+        <div class="container mx-auto px-4 flex justify-between items-center max-w-4xl">
+            <div class="flex items-center space-x-2 text-gray-800 text-2xl font-bold">
+                <i class="fa-solid fa-paper-plane text-orange-500"></i>
+                <span>Company<span class="text-orange-500">Name</span></span>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+                <a href="#" class="hover:text-orange-500 transition">Home</a>
+                <a href="#" class="hover:text-orange-500 transition">Services</a>
+                <a href="#" class="hover:text-orange-500 transition">About</a>
+                <a href="#" class="text-orange-500">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-12 max-w-4xl">
+        
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Get in Touch</h1>
+            <p class="text-gray-600 max-w-xl mx-auto">Fill out the form below to request a quote or ask a question. We typically respond within 24 hours.</p>
+        </div>
+
+        <!-- Form Container -->
+        <div class="bg-white p-8 md:p-10 rounded-lg shadow-md wpforms-container">
+            <form id="addressForm" class="space-y-6">
+                
+                <!-- Name Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="form-label">Name <span class="required-asterisk">*</span></label>
+                        <div class="flex space-x-4">
+                            <div class="w-1/2">
+                                <input type="text" required class="input-field w-full px-3 py-2 rounded" placeholder="">
+                                <span class="sub-label">First</span>
+                            </div>
+                            <div class="w-1/2">
+                                <input type="text" required class="input-field w-full px-3 py-2 rounded" placeholder="">
+                                <span class="sub-label">Last</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label">Email <span class="required-asterisk">*</span></label>
+                        <input type="email" required class="input-field w-full px-3 py-2 rounded" placeholder="">
+                    </div>
+                </div>
+
+                <!-- Address Section (The Core Request) -->
+                <div>
+                    <label class="form-label">Address <span class="required-asterisk">*</span></label>
+                    
+                    <!-- Line 1 -->
+                    <div class="mb-3">
+                        <input type="text" required class="input-field w-full px-3 py-2 rounded" placeholder="">
+                        <span class="sub-label">Street Address</span>
+                    </div>
+
+                    <!-- Line 2 -->
+                    <div class="mb-3">
+                        <input type="text" class="input-field w-full px-3 py-2 rounded" placeholder="">
+                        <span class="sub-label">Address Line 2</span>
+                    </div>
+
+                    <!-- City and State -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+                        <div>
+                            <input type="text" required class="input-field w-full px-3 py-2 rounded" placeholder="">
+                            <span class="sub-label">City</span>
+                        </div>
+                        <div id="state-container">
+                            <!-- JS will inject generic Input or US State Select here based on Country -->
+                            <input type="text" id="state-input" class="input-field w-full px-3 py-2 rounded">
+                            <span class="sub-label">State / Province / Region</span>
+                        </div>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <input type="text" required class="input-field w-full px-3 py-2 rounded" placeholder="">
+                            <span class="sub-label">Postal / Zip Code</span>
+                        </div>
+                        <div>
+                            <select id="country-select" required class="input-field w-full px-3 py-2 rounded bg-white">
+                                <!-- JS Populated -->
+                            </select>
+                            <span class="sub-label">Country</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message -->
+                <div>
+                    <label class="form-label">Message or Comment</label>
+                    <textarea class="input-field w-full px-3 py-2 rounded h-32"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit" id="submit-btn" class="bg-orange-600 hover:bg-orange-700 text-white font-medium py-2.5 px-6 rounded shadow transition duration-200 flex items-center">
+                        <span id="btn-text">Submit</span>
+                        <div id="btn-spinner" class="spinner ml-2 hidden"></div>
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Success Message (Hidden by default) -->
+            <div id="success-message" class="hidden text-center py-10">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                    <i class="fa-solid fa-check text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Thank You!</h3>
+                <p class="text-gray-600">Your information has been successfully submitted.</p>
+                <button onclick="location.reload()" class="mt-6 text-orange-600 font-medium hover:underline">Submit another response</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-8 text-center text-sm">
+        <p>&copy; 2023 Company Name. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Arrays
+        const countries = [
+            "United States", "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan", 
+            "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", 
+            "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", 
+            "Comoros", "Congo (Congo-Brazzaville)", "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czechia (Czech Republic)", "Democratic Republic of the Congo", "Denmark", 
+            "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Fiji", 
+            "Finland", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", 
+            "Honduras", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", 
+            "Kiribati", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Madagascar", 
+            "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", 
+            "Montenegro", "Morocco", "Mozambique", "Myanmar (formerly Burma)", "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", 
+            "North Korea", "North Macedonia", "Norway", "Oman", "Pakistan", "Palau", "Palestine State", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", 
+            "Poland", "Portugal", "Qatar", "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", 
+            "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", 
+            "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria", "Tajikistan", "Tanzania", "Thailand", 
+            "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", 
+            "Uruguay", "Uzbekistan", "Vanuatu", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe"
+        ];
+
+        const usStates = [
+            "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", 
+            "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", 
+            "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", 
+            "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const countrySelect = document.getElementById('country-select');
+            const stateContainer = document.getElementById('state-container');
+
+            // 1. Populate Countries
+            countries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country;
+                option.textContent = country;
+                countrySelect.appendChild(option);
+            });
+
+            // Set default to United States if preferred, or keep blank
+            // countrySelect.value = "United States"; 
+
+            // 2. Logic to swap State Input based on Country
+            function updateStateField() {
+                const selectedCountry = countrySelect.value;
+                stateContainer.innerHTML = ''; // Clear current input
+
+                if (selectedCountry === "United States") {
+                    // Create Select Dropdown for US States
+                    const select = document.createElement('select');
+                    select.className = "input-field w-full px-3 py-2 rounded bg-white";
+                    select.required = true;
+                    
+                    const defaultOption = document.createElement('option');
+                    defaultOption.text = "Select State";
+                    defaultOption.value = "";
+                    select.appendChild(defaultOption);
+
+                    usStates.forEach(state => {
+                        const option = document.createElement('option');
+                        option.value = state;
+                        option.textContent = state;
+                        select.appendChild(option);
+                    });
+
+                    stateContainer.appendChild(select);
+                } else {
+                    // Create generic Text Input for other countries
+                    const input = document.createElement('input');
+                    input.type = "text";
+                    input.className = "input-field w-full px-3 py-2 rounded";
+                    stateContainer.appendChild(input);
+                }
+
+                // Add sub-label back
+                const span = document.createElement('span');
+                span.className = "sub-label";
+                span.textContent = "State / Province / Region";
+                stateContainer.appendChild(span);
+            }
+
+            // Initialize and Listen
+            updateStateField();
+            countrySelect.addEventListener('change', updateStateField);
+
+
+            // 3. Form Submission Handling
+            const form = document.getElementById('addressForm');
+            const successMsg = document.getElementById('success-message');
+            const btnSpinner = document.getElementById('btn-spinner');
+            const btnText = document.getElementById('btn-text');
+            const submitBtn = document.getElementById('submit-btn');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Simulate loading
+                btnText.textContent = "Sending...";
+                btnSpinner.classList.remove('hidden');
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+                setTimeout(() => {
+                    form.classList.add('hidden');
+                    successMsg.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
+
+
